@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Public Multiformat Listening Test (July 2014)</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+    <script src="jquery.cookie.js"></script>
+<style type="text/css">
+<!--
+body{background:#aaa;color:#333;font:12px Verdana, Arial, Helvetica, sans-serif;margin:0;padding:0;text-align:justify;}
+a{color:#004;}
+h1{background:#ccc;border:1px solid #000;font-size:18px;margin:5px 0;padding:25px;text-align:center;}
+h2{font-size:12px;margin:0;padding:0;}
+hr{background:#000;border:none;color:#000;height:1px;}
+#content{background:#fff;border:5px solid #333;color:#333;margin:25px auto;padding:25px;width:600px;}
+footer{color:#333;font-size:10px;margin-top:30px;}
+footer#copyright{color:#aaa;font-size:10px;margin-top:30px;text-align:center;}
+#current_test_1{background:#d7ffd7;border:1px solid #0f0;padding:5px;text-align:center;}
+#current_test_0{background:#ffd7d7;border:1px solid #f00;padding:5px;text-align:center;}
+#questions{list-style:upper-roman;}
+#questions ul{margin:5px 0 5px 50px;padding:0;}
+#questions ul li{padding:5px 0;}
+#questions li p{margin:5px 0 5px 25px;padding:5px 0;}
+.list li {margin:5px 0 5px 25px;padding:5px 0;}
+.todo {color:#e40;font-weight:bold;}
+code {font-family:monospace;background:#eee;color:#000;}
+img {vertical-align:middle;}
+strong.verystrong{background-color:#ff6;}
+-->
+</style>
+  </head>
+
+  <body>
+    <div id="content">
+      <h1>Public Multiformat Listening Test @ 96 kbps <em>(July 2014)</em></h1> 
+      <p>The purpose is to test AAC, Vorbis and Opus at 96 kbps against a classic MP3 128 kbps, and find out which codec produces the best quality.</p>
+      <p><strong class="verystrong">The test is finished, <a href="results.htm">results are available here.</a></strong></p>        
+      <p>Thank You To All Who Participated.</p>
+      <!--<p class="todo">This is DRAFT. Any suggestions, from correction of trivial grammatical errors to radical reform plans, are welcome in <a href="http://audiofolks.proboards.com/thread/4/public-multiformat-listening-test-discussion?page=10">Audio Folks</a> and <a href="http://webchat.freenode.net/?channels=hydrogenaudio">Hydrogenaudio IRC</a>.</p>
+      <p class="todo">2 Remaining TODOs:</p>
+      <ul>
+        <li>1. Optional: More elaborated dummy data on the <a href="results.htm">results</a> page. When the test is finished, results are available in <a href="results.htm">results page</a>.</li>
+        <li>2. Advertise on HA.</li>
+      </ul>-->
+      <ul id="questions">
+        <li>
+          <h2>Which codecs and settings are tested?</h2>
+          <ul>
+            <li>
+            	<strong>AAC</strong> <a href="https://www.apple.com/itunes/">iTunes 11.2.2</a> with CoreAudioToolbox 7.9.8.5 via <a href="https://sites.google.com/site/qaacpage/home">qaac 2.41</a><br>
+            	<code>--cvbr 96</code> (Equivalent to "VBR enabled" in iTunes)
+            </li>
+            <li>
+            	<strong>Opus</strong> <a href="https://www.opus-codec.org/">1.1</a> with <a href="https://www.opus-codec.org/downloads/">opus-tools-0.1.9-win32</a><br>
+            	<code>--bitrate 96</code>
+            </li>
+            <li>
+            	<strong>Ogg Vorbis</strong> <a href="https://ao-yumi.github.io/aotuv_web/index.html">aoTuV Beta6.03</a><br>
+            	<code>-q2.2</code>
+            </li>
+            <li>
+            	<strong>MP3</strong> <a href="https://www.rarewares.org/mp3-lame-bundle.php">LAME 3.99.5</a> <i>*bitrate is around 136 kbps.</i><br>
+            	<code>-V 5</code>
+            </li>
+            <li>
+            	<strong>AAC</strong> <a href="https://www.rarewares.org/aac-encoders.php">FAAC v1.28</a> (<strong>Mid-low Anchor</strong>)<br>
+            	<code>-b 96</code>
+            </li>
+            <li>
+            	<strong>AAC</strong> <a href="https://www.rarewares.org/aac-encoders.php">FAAC v1.28</a> (<strong>Low Anchor</strong>) <i>*bitrate is around 52 kbps.</i><br>
+            	<code>-q 30</code>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <h2>Is it normal that the bitrate is very high on some samples (even 176 kbps)?</h2>
+          <p>Yes, and that is the beauty of VBR encoding - it will 
+             simply ignore bitrate limitations whenever possible, using as much bits 
+             as needed to encode a problematic sample.</p>
+          <p>Although that raises issues of fairness, it is the best way
+             to compare modern codecs that shine most in VBR mode. Trying to force a
+             VBR setting to match a desired bitrate, although fairer, is far from 
+             the usual practice of audio encoding, where it's more usual that a user 
+             just sticks to a quality setting, not caring much about a specific bitrate.</p>
+          <p>The quality settings for the VBR codecs were chosen because
+             they average out to about 96 kbps over a number of encoded albums. It 
+             would be unfair to tie the hands of VBR codecs and punish them for being
+             smart about where to spend what turns out to be the same number of bits
+             over the long run.</p>
+        </li>
+        <li>
+          <h2>Who should take the test?</h2>
+          <p>Anyone interested in lossy audio quality, or people who have no interest but would like to help making this test better are invited.
+             You don't need excellent hearing, but some good gear is welcome. Headphones are a must-have.</p>
+        </li>
+        <li>
+          <h2>Can I take the test even if I am not running Microsoft Windows?</h2>
+             <p>Any person running an operating system with <a href="http://www.oracle.com/technetwork/java/archive-139210.html">Java 6</a> or later can participate. Run <code>java -version</code> to confirm it's <code>java version "1.6.0_30"</code> or later. </p>
+<!--          <p>Thanks to schnofler, any person running an operating system with Java Runtime Engine 1.5 can participate.
+             Instructions are available inside the ABC/HR package.</p>
+          <p>Some users reported that ABC/HR hangs when using the Java 
+             Runtime Engine 1.6. In case you are affected, please download and 
+             install JRE 1.5 from the following link: <a href="http://java.sun.com/products/archive/j2se/5.0_15/index.html">http://java.sun.com/products/archive/j2se/5.0_15/index.html</a>.
+             You do <em>NOT</em> have to uninstall JRE 1.6 in order to use JRE 1.5, but please make sure that <code>java.exe</code> from JRE 1.5 is used.
+             Since the working directory has to be the location where <code>abchr.jar</code> is stored,
+             the best thing you can do is to open a command prompt window,
+             navigate to the location where you stored <code>abchr.jar</code> and 
+             the rest of the files and then call <code>C:\Program Files\Java\jre1.5.0_15\bin\java.exe -jar abchr.jar</code>.
+             Of course, this is only an example which you have to adapt according to where java.exe is stored on your PC.</p>-->
+        </li>
+        <li>
+          <h2>How do I take the test?</h2>
+          <p>We provide sound samples, with a software that enables you to perform blind tests at home.</p>
+          <p>Download one or more sample packages from below.</p>
+          <p>You don't need to test all these samples to participate. 
+             Even one single result is already very helpful.
+             Of course, the more you test, the better for the final results' significance.</p>
+          <noscript>
+            <p>It is recommended turning on the JavaScript. <strong>Please start from sample 02, the even group.</strong></p>
+            <ul>
+
+            <li><a href="zip/sample02.zip">sample02.7z</a></li>
+
+            <li><a href="zip/sample04.zip">sample04.7z</a></li>
+
+            <li><a href="zip/sample06.zip">sample06.7z</a></li>
+
+            <li><a href="zip/sample08.zip">sample08.7z</a></li>
+
+            <li><a href="zip/sample10.zip">sample10.7z</a></li>
+
+            <li><a href="zip/sample12.zip">sample12.7z</a></li>
+
+            <li><a href="zip/sample14.zip">sample14.7z</a></li>
+
+            <li><a href="zip/sample16.zip">sample16.7z</a></li>
+
+            <li><a href="zip/sample18.zip">sample18.7z</a></li>
+
+            <li><a href="zip/sample20.zip">sample20.7z</a></li>
+
+            <li><a href="zip/sample22.zip">sample22.7z</a></li>
+
+            <li><a href="zip/sample24.zip">sample24.7z</a></li>
+
+            <li><a href="zip/sample26.zip">sample26.7z</a></li>
+
+            <li><a href="zip/sample28.zip">sample28.7z</a></li>
+
+            <li><a href="zip/sample30.zip">sample30.7z</a></li>
+
+            <li><a href="zip/sample32.zip">sample32.7z</a></li>
+
+            <li><a href="zip/sample34.zip">sample34.7z</a></li>
+
+            <li><a href="zip/sample36.zip">sample36.7z</a></li>
+
+            <li><a href="zip/sample38.zip">sample38.7z</a></li>
+
+            <li><a href="zip/sample40.zip">sample40.7z</a></li>
+
+            </ul>
+          </noscript>
+          <script type="text/javascript">
+            <!--
+            var sample_max = 40;
+            
+            var sample_start = $.cookie('samplestart');
+            // Read the cookie. If this is the first time to visit this page, $.cookie will output undefined. If it's undefined or illegal, decide the first sample to test.
+            if(sample_start === undefined || 0>=sample_start || sample_start>sample_max || sample_start!=sample_start || sample_start+""!=(sample_start-0)+""){
+              //sample_start = Math.floor(Math.random()*sample_max)+1;
+              sample_start = Math.floor(Math.random()*(sample_max-10))+11;
+              $.cookie('samplestart', sample_start, { expires: 365 });
+              document.write('<p><strong>Please start from sample '+sample_start+', the '+((sample_start&1)?'odd':'even')+' group. saved in Cookie.<'+'/strong><'+'/p>\n');
+            }else{
+              document.write('<p><strong>Please start from sample '+sample_start+', the '+((sample_start&1)?'odd':'even')+' group. <'+'/strong><'+'/p>\n');
+            }
+            sample_start -= 0;
+            var total_link_num = 0;
+            document.write("\n<ul>\n");
+            for(var i=sample_start;sample_max>=i;i+=2){
+              var i2two_digit_str = ""+Math.floor(i/10)+(i%10);
+              document.write('            <li><a href="zip/sample'+i2two_digit_str+'.zip">sample<strong>'+i2two_digit_str+'<'+'/strong><'+'/a><'+'/li>\n');
+              total_link_num++;
+            }
+            for(i-=sample_max;sample_start>i;i+=2){
+              var i2two_digit_str = ""+Math.floor(i/10)+(i%10);
+              document.write('            <li><a href="zip/sample'+i2two_digit_str+'.zip">sample<strong>'+i2two_digit_str+'<'+'/strong><'+'/a><'+'/li>\n');
+              total_link_num++;
+            }
+            document.write("            <"+"/ul>\n");
+            document.write('            <div id="morelink" style="display:none;background-color:#ffe;">\n');
+            document.write("\n<ul>\n");
+            for(var i=((sample_start-1)^1)+1;sample_max>=i;i+=2){
+              var i2two_digit_str = ""+Math.floor(i/10)+(i%10);
+              document.write('            <li><a href="zip/sample'+i2two_digit_str+'.zip">sample<strong>'+i2two_digit_str+'<'+'/strong><'+'/a><'+'/li>\n');
+              total_link_num++;
+            }
+            for(i-=sample_max;((sample_start-1)^1)+1>i;i+=2){
+              var i2two_digit_str = ""+Math.floor(i/10)+(i%10);
+              document.write('            <li><a href="zip/sample'+i2two_digit_str+'.zip">sample<strong>'+i2two_digit_str+'<'+'/strong><'+'/a><'+'/li>\n');
+              total_link_num++;
+            }
+            document.write("            <"+"/ul>\n");
+            document.write('            <'+'/div>\n');
+
+            if(total_link_num!=sample_max){
+              document.write('<p><strong class="verystrong">Error: the script did not output the full links or there are some duplicate links. Please report this error with this screenshot to the test conductor. The total number of links:'+total_link_num+'<'+'/strong><'+'/p>');
+            }
+
+            function showmore(){
+              $("#morelink").toggle("slow");
+            }
+            var default_server = true;
+            function togglelocation(){
+              if(default_server){
+                default_server = false;
+                $("a[href^='http://4-links.net']")
+                  .each(function(){ 
+                    this.href = "zip/"+this.href.substring(this.href.indexOf("sample"),this.href.indexOf("sample")+8)+".zip";
+                  }
+                );
+              }else{
+                default_server = true;
+                $("a[href^='zip/']")
+                  .each(function(){ 
+                    this.href = "http://4-links.net/files/2425/"+this.href.substring(this.href.indexOf("sample"),this.href.indexOf("sample")+8)+".7z";
+                  }
+                );
+              }
+            }
+
+            //-->
+          </script>
+          <p><a href="javascript:void(0);" onclick="showmore();">Test more samples</a></p>
+          <p><a href="javascript:void(0);" onclick="togglelocation();">Toggle server location</a></p>
+          <p>Decompress the <code>sampleXX.7z</code> package (<code>XX</code> being the number of the test you want to take). You need a <a href="https://www.7-zip.org/">7-Zip archiver</a>.</p>
+          <p>You may need the Sun Java Runtime Environment to run ABC/HR. In case it is not already installed, download it from <a href="https://www.java.com">Java website</a>.</p>
+          <ul>
+            <li>WINDOWS/MAC USERS: Double-click <code>abchr.jar</code>.</li>
+            <li>*NIX USERS: Run <code>java -jar abchr.jar</code> from the shell.</li>
+          </ul>
+          <p>Once ABC/HR is open, click "Open ABC/HR Config..." and load the file <code>configXX.ecf</code>.</p>
+          <p><img src="img/abchr10.png" alt=""></p>
+          <p>You are now ready to take the test.</p>
+          <p><a href="img/abchr02.png"><img src="img/abchr02.png" alt="" width="480" height="305"></a></p>
+          <p>Notice the six groups, twelve <img src="img/abchr13.png" alt="play"> buttons, and six <img src="img/abchr14.png" alt="Ref"> buttons.
+             These six groups are either a representation of AAC, Opus, Ogg Vorbis, MP3, Mid-low anchor, Low anchor.
+             These six groups are shuffled in randomized order, so you don't know which group is which codec.
+          </p>
+          <p>
+             In each group, there are two <img src="img/abchr13.png" alt="play"> buttons.
+             Either one of the left or right buttons plays the encoded sound, and the other button plays the Reference (original) sound.
+             <img src="img/abchr14.png" alt="Ref"> button plays the Reference (original) sound.
+          </p>
+          <p>
+             The recommended procedure is to first identify the <strong>low anchor</strong> among the twelve <img src="img/abchr13.png" alt="play"> buttons.
+             The low anchor should sounds like the reference played back through a telephone. It may sound hollow, crackly, and overall, <strong>bad</strong>.
+             Give the low anchor the lowest grade. Lower the slider just above the low anchor button you identified.
+          </p>
+          <p>
+             Then continue by trying to identify the mid-low anchor.
+             The mid anchor sounds similar to the reference but notably washed out, blurry, warbly, or different in its stereo image.
+             Give the mid anchor a grade in the middle of the scale based on its overall quality when compared to the reference.
+          </p>
+          <p><a href="img/abchr15.png"><img src="img/abchr15.png" alt="" width="480" height="305"></a></p>
+          <p>
+             Things get harder from here. Try the other <img src="img/abchr13.png" alt="play"> buttons and identify the remaining four non-reference.
+             When you are <strong>not exactly sure</strong> which the non-reference is, it's always advisable to <img src="img/abchr16.png" alt="ABX...">.
+          </p>
+          <p><a href="img/abchr19.png"><img src="img/abchr19.png" alt="" width="480" height="244"></a></p>
+          <p>
+             Beginners may want to start from the <img src="img/abchr17.png" alt="Training Mode"> and the low anchor for Sample B.
+             Answer whether X is A or B, and press Next Trial.
+             If you are correct, the results will say <img src="img/abchr20.png" alt="Prob. you are guessing 0.5">.
+             This p-value is likeliness that you get the correct answers by chance.
+             The less p-value means it is less likely that you have passed tests by pure luck; i.e. you certainly have the ability to distinguish A and B.
+             Try lowering the p-value to <img src="img/abchr22.png" alt="0.049"> or below. Now you are very sure you can tell the difference between A and B.
+          </p>
+          <p><a href="img/abchr03.png"><img src="img/abchr03.png" alt="" width="480" height="244"></a></p>
+          <p>
+             Then, switch to the <img src="img/abchr18.png" alt="Testing Mode">.
+             The p-value won't be shown, but you can check the Completed number and <img src="img/abchr21.png" alt="Correct Trials Needed">.
+             If you get more correct answers, you can <strong class="verystrong">gray out the reference (5.0) slider</strong> after you push <img src="img/abchr23.png" alt="Finish">, which is much recommended.
+          </p>
+          <p><a href="img/abchr05.png"><img src="img/abchr05.png" alt="" width="480" height="244"></a></p>
+          <p>
+             Sometimes it can be very difficult to tell the difference between original and non-reference.
+             We do <strong>not</strong> recommend turning the volume up in that case since it leads to auditory fatigue. Rather, we recommend:
+          </p>
+          <ul>
+            <li>Try to gray out the slider of easier groups.</li>
+            <li>Keep the room silent, if possible. Disabling unnecessary appliances may help.</li>
+            <li>Take breaks between sessions.</li>
+            <li>Leave it to 5.0.</li>
+          </ul>
+          <p>
+            Remember that you <strong class="verystrong">should not risk lowering the reference slider</strong> and submitting it. <a href="javascript:void(0);" onclick="$('#allcriteria').toggle('slow');">Your result will be discarded</a> if you do so. You can <strong>gray out the reference slider</strong> after passing the <img src="img/abchr16.png" alt="ABX..."> test.
+          </p>
+          <ul id="allcriteria" style="display:none;">
+            <li>If you rank the low anchor at 5.0, your result of the sample will be invalid.</li>
+            <li>If you rank the mid-low anchor at 5.0, your result of the sample will be invalid.</li>
+            <li>If you rank the low anchor higher than the mid-low anchor, your result of the sample will be invalid.</li>
+            <li>If you rank the reference worse than 4.5, your result of the sample will be invalid.</li>
+            <li>If you rank the reference worse than 5.0 on 25% or more of submitted results, <strong class="verystrong">all</strong> of your results will be invalid.</li>
+            <li>If you submit 25% or more invalid results, <strong class="verystrong">all</strong> of your results will be invalid.</li>
+          </ul>
+          <p><a href="img/abchr07.png"><img src="img/abchr07.png" alt="" width="480" height="305"></a></p>
+          <p>After you finish the test, save the test results as <code>resultXX</code>, Encrypted Result Files (*.erf).</p>
+          <p><a href="img/abchr11.png"><img src="img/abchr11.png" alt="" width="480" height="305"></a></p>
+          <p>Mail the erf file to:</p>
+          <ul>
+            <li><a href="mailto:listening.tests.ha@gmail.com">listening.tests.ha@gmail.com</a></li>
+          </ul>
+          <p>All results and comments we receive will be published.
+             If you want to be associated with your results, please enter your (nick)name in the
+             "Show name in results file" field in ABC/HR (check the checkbox next to it to enable the field).
+             Otherwise, your results will be anonymous.</p>
+
+          <p>Thank you very much!</p>
+        </li>
+        <li>
+          <h2>I don't hear any sound / Java outputs exception</h2>
+          <p>In some cases, ABC/HR might not default to the primary audio driver. Simply change the device from ABC/HR's Options, Settings..., Playback.</p>
+          <p><a href="img/abchr24.png"><img src="img/abchr24.png" alt="" width="480" height="305"></a></p>
+        </li>
+        <li>
+          <h2>When will the test finish?</h2>
+          <p><del>The test ends on August 30th 2014. No results will be accepted after that date, unless the test is extended.
+             Possible extensions will be announced on this page.</del></p>
+          <p>The test finished on 23:59 UTC-12:00, September 12th 2014.</p>
+        </li>
+      </ul>
+      <p>If you have any questions, feel free to contact us via e-mail: <a href="mailto:listening.tests.ha@gmail.com">listening.tests.ha@gmail.com</a>.</p>
+      <p>
+      	Best regards<br>
+        Kamedo2
+      </p>
+      <footer id="acknowledgement"><strong>Acknowledgement:</strong> I would like to express my gratitude to anyone who took part in discussions on <a href="https://www.hydrogenaud.io/forums/index.php?showtopic=103768">HA</a>,
+        <a href="https://audiofolks.proboards.com/">Audio Folks</a>, and <a href="https://webchat.freenode.net/?channels=opus">IRC#opus</a>. The ABC/HR guideline was inspired by <a href="http://www.ecodis.de/audio/guideline_high.html">ecodis</a>, written by Christian R. Helmrich. The server space to distribute sound samples was generously donated from IgorC and Steve Forte Rio.</footer>
+      <footer id="copyright">Layout by Dibrom | Portions of the Text by Roberto Amorim.</footer>
+    </div>
+  
+
+
+</body></html>
